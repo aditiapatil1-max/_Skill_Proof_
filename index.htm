@@ -3,251 +3,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillProof India | Talent Verification for the Future</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <title>SkillProof | Behavioral Intelligence Ecosystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
             --bg: #020617;
             --primary: #6366f1;
-            --primary-glow: rgba(99, 102, 241, 0.4);
             --accent: #22d3ee;
-            --india-orange: #ff9933;
-            --india-green: #138808;
-            --text-muted: #94a3b8;
+            --recruiter: #ec4899;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
             --glass: rgba(255, 255, 255, 0.03);
-            --border: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.08);
+            --card-bg: #0f172a;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background-color: var(--bg);
-            color: #fff;
+            color: var(--text-main);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            line-height: 1.6;
             overflow-x: hidden;
-            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory; /* Cinematic Snap Scroll */
         }
 
         /* --- NAVIGATION --- */
         nav {
             position: fixed;
             top: 0; width: 100%;
-            padding: 20px 5%;
+            padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(20px);
+            z-index: 1000; border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1.5px; cursor: pointer; }
+        .logo span { color: var(--primary); }
+
+        /* --- SECTION BASE --- */
+        section {
+            height: 100vh;
+            width: 100%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            background: rgba(2, 6, 23, 0.85);
-            backdrop-filter: blur(15px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
+            justify-content: center;
+            padding: 0 10%;
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
         }
 
-        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; display: flex; align-items: center; gap: 10px; }
-        .logo span { color: var(--primary); }
-        .india-flag { width: 20px; height: 12px; background: linear-gradient(var(--india-orange) 33.3%, #fff 33.3%, #fff 66.6%, var(--india-green) 66.6%); border-radius: 2px; }
-
-        /* --- LAYOUT --- */
-        section { padding: 120px 5%; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
         .container { max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 
         /* --- TYPOGRAPHY --- */
-        h1 { font-size: clamp(3rem, 8vw, 4.5rem); line-height: 1.1; font-weight: 800; margin-bottom: 25px; }
-        h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; margin-bottom: 20px; }
-        p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; }
-        .gradient-text {
-            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        h1 { font-size: clamp(3.5rem, 8vw, 5.5rem); line-height: 1; font-weight: 800; letter-spacing: -3px; margin-bottom: 30px; }
+        h2 { font-size: 3rem; font-weight: 700; margin-bottom: 20px; line-height: 1.1; }
+        p { font-size: 1.2rem; color: var(--text-dim); margin-bottom: 30px; }
+        .grad-text { background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-        /* --- VISUALS --- */
-        .visual-card {
+        /* --- CARDS & UI --- */
+        .glass-card {
             background: var(--glass);
             border: 1px solid var(--border);
-            border-radius: 32px;
-            padding: 10px;
-            position: relative;
-            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.5);
-        }
-        .visual-card img { width: 100%; border-radius: 24px; display: block; }
-
-        /* --- CONTACT HUB (THE NEW DEPTH) --- */
-        .contact-hub {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px;
-            background: var(--glass);
-            padding: 60px;
             border-radius: 40px;
-            border: 1px solid var(--border);
+            padding: 50px;
+            backdrop-filter: blur(10px);
+            position: relative;
         }
 
-        .info-item {
-            margin-bottom: 30px;
-            padding-left: 20px;
-            border-left: 3px solid var(--primary);
-        }
+        .tag { font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 15px; display: block; }
 
-        .info-item h4 { color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
-        .info-item p { margin-bottom: 0; font-size: 1rem; color: #fff; }
+        /* --- RECRUITER DASHBOARD MOCK --- */
+        .dash-row { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border); display: flex; justify-content: space-between; }
+        .score { color: var(--accent); font-weight: 700; }
 
-        /* --- FORM --- */
-        input, textarea, select {
-            width: 100%;
-            padding: 16px;
-            margin-bottom: 15px;
-            background: rgba(0,0,0,0.4);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: white;
-            font-family: inherit;
-        }
+        /* --- CONTACT HUB --- */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+        input, textarea { width: 100%; padding: 18px; background: rgba(0,0,0,0.4); border: 1px solid var(--border); border-radius: 12px; color: white; margin-bottom: 15px; font-family: inherit; }
+        .btn { padding: 18px 40px; border-radius: 14px; font-weight: 700; cursor: pointer; transition: 0.3s; border: none; font-size: 1rem; background: var(--primary); color: white; }
 
-        .btn { padding: 18px 36px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; border: none; font-size: 1rem; }
-        .btn-p { background: var(--primary); color: white; box-shadow: 0 10px 20px var(--primary-glow); }
-        .btn-p:hover { transform: translateY(-3px); filter: brightness(1.1); }
-
-        /* --- FOOTER --- */
-        footer { padding: 40px 5%; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+        /* --- ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(50px); transition: 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        section.active .reveal { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 968px) {
-            .container, .contact-hub { grid-template-columns: 1fr; }
-            .visual-card { order: -1; }
+            .container { grid-template-columns: 1fr; text-align: center; }
+            .hide-mobile { display: none; }
+            section { height: auto; min-height: 100vh; padding: 100px 5%; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">
-            <div class="india-flag"></div>
-            SKILL<span>PROOF</span>
-        </div>
-        <div style="display: flex; gap: 20px; align-items: center;">
-            <a href="#how" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">The Tech</a>
-            <button class="btn btn-p" style="padding: 10px 20px;" onclick="scrollToContact()">Get Certified</button>
+        <div class="logo">SKILL<span>PROOF</span></div>
+        <div style="display: flex; gap: 20px;">
+            <button class="btn" style="padding: 10px 20px; font-size: 0.8rem;" onclick="location.href='#nexus'">Contact HQ</button>
         </div>
     </nav>
 
+    <section class="active">
+        <div class="container">
+            <div class="reveal">
+                <span class="tag">01 / The Core Mission</span>
+                <h1>Verify <br><span class="grad-text">Human Intelligence.</span></h1>
+                <p>In the age of AI, technical skills are commoditized. We verify the "Human Engine"—Logic, Grit, and Adaptability—through high-fidelity workplace simulations.</p>
+            </div>
+            <div class="hide-mobile reveal" style="text-align: right;">
+                <div class="glass-card">
+                    <p style="font-size: 0.9rem; color: var(--accent);">"Resumes describe the past. Simulation proves the future."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: rgba(99, 102, 241, 0.02);">
+        <div class="container">
+            <div class="hide-mobile reveal">
+                <div class="glass-card" style="border-color: var(--recruiter);">
+                    <h4 style="margin-bottom: 20px;">The Employability Gap</h4>
+                    <p style="font-size: 0.9rem;">India produces 1.5M engineers annually, yet only 45% are industry-ready. The missing link? <strong>Behavioral Competency.</strong></p>
+                </div>
+            </div>
+            <div class="reveal">
+                <span class="tag" style="color: var(--recruiter);">02 / The Crisis</span>
+                <h2>Degrees are <br>not enough.</h2>
+                <p>Traditional screening is broken. It fails to identify leaders, problem-solvers, and clear communicators. SkillProof maps the professional DNA of the next billion workers.</p>
+            </div>
+        </div>
+    </section>
+
     <section>
         <div class="container">
-            <div class="content">
-                <h1 class="gradient-text">India's Tech <br>Crisis is Real.</h1>
-                <p>MNCs are rejecting 80% of graduates not due to lack of degrees, but lack of **Soft-Skill Proof**. We provide the AI-verified scorecard that proves you can work in high-stakes global teams.</p>
-                <div style="display: flex; gap: 15px;">
-                    <button class="btn btn-p" onclick="scrollToContact()">Join the Waitlist</button>
-                    <button class="btn" style="border:1px solid var(--border); color:#fff;" onclick="scrollToContact()">Request Demo</button>
-                </div>
-            </div>
-            <div class="visual-card">
-                <img src="https://images.unsplash.com/photo-1596495573826-39af7304297a?auto=format&fit=crop&q=80&w=1000" alt="Indian Corporate Hub">
-            </div>
-        </div>
-    </section>
-
-    <section id="how" style="background: rgba(255,255,255,0.01);">
-        <div class="container">
-            <div class="visual-card" style="border-color: var(--primary);">
-                <div style="padding: 30px;">
-                    <h4 style="color: var(--primary); margin-bottom: 20px;">AI Behavioral Analysis Engine</h4>
-                    <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border);">
-                        📊 <strong>Semantic Mapping:</strong> Analyzing tone in English communication.
-                    </div>
-                    <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border);">
-                        🧠 <strong>Crisis Simulation:</strong> Testing logic during server outages.
-                    </div>
-                    <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
-                        ⚖️ <strong>Bias-Free:</strong> Anonymized scoring for Tier-3 talent.
-                    </div>
-                </div>
-            </div>
-            <div class="content">
-                <h2 class="gradient-text">Verified for Bharat.</h2>
-                <p>We are mapping the professional DNA of India's next generation. Whether you're in Bengaluru or Bareilly, your talent now has a global currency.</p>
-                <ul style="list-style: none; color: var(--text-muted);">
-                    <li style="margin-bottom: 15px;">🚀 <strong>For Students:</strong> Skip the queue and get direct interview invites.</li>
-                    <li style="margin-bottom: 15px;">🤝 <strong>For Recruiters:</strong> Cut hiring time by 70% with verified data.</li>
-                    <li style="margin-bottom: 15px;">💼 <strong>For Colleges:</strong> Modernize your TPO cell with AI metrics.</li>
+            <div class="reveal">
+                <span class="tag">03 / The Engine</span>
+                <h2>15 Minutes <br>at Work.</h2>
+                <p>Our simulator is a branching work-narrative. You enter a high-pressure corporate environment, handle client escalations, and manage server outages in real-time.</p>
+                <ul style="list-style: none; color: var(--text-dim);">
+                    <li style="margin-bottom: 10px;">⚡ <strong>Logic Latency:</strong> Measuring decision speed.</li>
+                    <li style="margin-bottom: 10px;">🎙️ <strong>Semantic Analysis:</strong> Measuring tone and clarity.</li>
                 </ul>
             </div>
+            <div class="glass-card reveal hide-mobile">
+                <div style="background: var(--bg); padding: 20px; border-radius: 15px; border: 1px solid var(--primary);">
+                    <p style="font-family: monospace; font-size: 0.8rem; color: var(--accent);">SYSTEM: Client Escalation Detected.<br>> Priority: High<br>> Status: Analyzing Logic Path...</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="contact">
+    <section style="background: rgba(34, 211, 238, 0.02);">
+        <div class="container">
+            <div class="glass-card reveal hide-mobile">
+                <span class="tag">Live Talent Feed</span>
+                <div class="dash-row"><span>Rohan M. • Full Stack</span><span class="score">94 Grit</span></div>
+                <div class="dash-row"><span>Ananya P. • PM</span><span class="score">89 Logic</span></div>
+                <div class="dash-row"><span>Vikram S. • Lead</span><span class="score">92 Comm</span></div>
+            </div>
+            <div class="reveal">
+                <span class="tag" style="color: var(--accent);">04 / Recruiter Dashboard</span>
+                <h2>Predictive <br>Talent Analytics.</h2>
+                <p>Stop sorting resumes. Access a pre-verified pool of candidates mapped to your specific competency frameworks. Reduce time-to-hire by 70%.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <span class="tag">05 / Our Location</span>
+                <h2>Built in <br>the Heart <br>of Bharat.</h2>
+                <p>Headquartered in <strong>HSR Layout, Bengaluru</strong>, we are surrounded by the innovation that drives India's tech future.</p>
+                <div style="margin-top: 30px;">
+                    <p style="font-size: 1rem; color: white;">🏢 <strong>SkillProof Technologies HQ</strong></p>
+                    <p style="font-size: 0.9rem;">Level 4, Dynasty Enclave, Sector 7<br>Bengaluru, Karnataka - 560102</p>
+                </div>
+            </div>
+            <div class="glass-card reveal hide-mobile" style="text-align: center;">
+                <div style="font-size: 4rem;">📍</div>
+                <h3>Bengaluru</h3>
+                <p>Silicon Valley of the East</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="nexus" style="background: var(--glass);">
         <div class="container" style="display: block;">
-            <div style="text-align: center; margin-bottom: 60px;">
-                <h2 class="gradient-text">Ready to Prove Your Skill?</h2>
-                <p>Based in the heart of India's Silicon Valley. Let's connect.</p>
+            <div class="reveal" style="text-align: center; margin-bottom: 50px;">
+                <span class="tag">06 / Connect</span>
+                <h2>Initialize Connection.</h2>
+                <p>Reach out to the team for Enterprise Access or Campus Partnerships.</p>
             </div>
 
-            <div class="contact-hub">
-                <div class="contact-info">
-                    <div class="info-item">
-                        <h4>Office Location</h4>
-                        <p><strong>SkillProof India HQ</strong><br>
-                        Level 4, Dynasty Enclave, HSR Layout Sector 7,<br>
-                        Bengaluru, Karnataka - 560102</p>
+            <div class="contact-grid reveal">
+                <div class="glass-card">
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="color: var(--primary);">Partnerships</h4>
+                        <p style="font-size: 1rem;">hello@skillproof.ai</p>
                     </div>
-
-                    <div class="info-item">
-                        <h4>Direct Outreach</h4>
-                        <p><strong>General:</strong> hello@skillproof.in</p>
-                        <p><strong>Recruiters:</strong> enterprise@skillproof.in</p>
-                        <p><strong>Support:</strong> support@skillproof.in</p>
-                    </div>
-
-                    <div class="info-item">
-                        <h4>Connect</h4>
-                        <p>Monday - Friday: 10:00 AM to 7:00 PM IST</p>
-                        <p style="color: var(--success); font-size: 0.9rem; margin-top: 5px;">● Currently Accepting Beta Partners</p>
+                    <div>
+                        <h4 style="color: var(--primary);">Support</h4>
+                        <p style="font-size: 1rem;">support@skillproof.ai</p>
                     </div>
                 </div>
 
-                <div class="contact-form">
-                    <form id="indiaForm">
-                        <input type="text" placeholder="Full Name" required>
-                        <input type="email" id="uEmail" placeholder="Official/Student Email" required>
-                        <select>
-                            <option>I am a Student looking for a Job</option>
-                            <option>I am an HR Manager / Recruiter</option>
-                            <option>I am a College TPO / Management</option>
-                        </select>
-                        <textarea rows="4" placeholder="Tell us how we can help?"></textarea>
-                        <button type="submit" class="btn btn-p" style="width: 100%;">Connect with SkillProof</button>
+                <div class="glass-card">
+                    <form id="masterForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" id="uEmail" placeholder="Official Email" required>
+                        <textarea rows="3" placeholder="Nature of inquiry?"></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Connect with SkillProof</button>
                     </form>
-                    <div id="status" style="margin-top: 20px; display: none; color: var(--accent); font-weight: 700; text-align: center;"></div>
+                    <div id="status" style="display: none; margin-top: 20px; color: var(--accent); font-weight: 700; text-align: center;"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>© 2026 SkillProof Technologies Pvt. Ltd. | Made with ❤️ in Bengaluru</p>
+    <footer style="padding: 40px; text-align: center; color: var(--text-dim); font-size: 0.8rem; scroll-snap-align: end;">
+        © 2026 SkillProof Technologies Pvt. Ltd. | HSR Layout, Bengaluru | Made with ❤️ in India
     </footer>
 
     <script>
-        // Smooth Scroll Logic
-        function scrollToContact() {
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        }
+        // Cinematic Scroll Interaction
+        const sections = document.querySelectorAll('section');
+        const observerOptions = { threshold: 0.5 };
 
-        // Backend Mock Logic
-        document.getElementById('indiaForm').onsubmit = (e) => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Form Submission Mockup
+        document.getElementById('masterForm').onsubmit = (e) => {
             e.preventDefault();
             const status = document.getElementById('status');
             const email = document.getElementById('uEmail').value;
-            
             status.style.display = 'block';
-            status.innerText = "Transmitting to SkillProof HQ...";
-
+            status.innerText = "Transmitting to SkillProof Bengaluru...";
+            
             setTimeout(() => {
-                status.innerText = `✓ Namaste! We've received your inquiry for ${email}. Expect a response in 2-4 business hours.`;
-                document.getElementById('indiaForm').reset();
+                status.innerText = `✓ Namaste! We've received your inquiry for ${email}. Expect a call from our Bengaluru HQ within 4 hours.`;
+                document.getElementById('masterForm').reset();
             }, 2000);
         };
     </script>
-
 </body>
 </html>
